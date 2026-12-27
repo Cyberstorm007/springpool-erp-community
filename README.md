@@ -39,7 +39,7 @@ This educational edition does not connect to any company system. It has no acces
 
 ## Development
 
-Add receipt reference IDs with duplicate rejection and tests for retrying the same receipt. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT license](LICENSE).
+Add a customer statement grouped by invoice date with partial payments. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT license](LICENSE).
 
 
 ## Safe retries
