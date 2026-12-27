@@ -11,6 +11,8 @@ def connect(path):
     db.row_factory = sqlite3.Row
     db.executescript("""
     PRAGMA foreign_keys=ON;
+    CREATE TABLE IF NOT EXISTS event_keys(
+      request_id TEXT PRIMARY KEY, payload TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS customers(
       id TEXT PRIMARY KEY, name TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS notes(
@@ -55,6 +57,15 @@ def apply(db, event):
         return label(event[key])
     with db:
         db.execute("BEGIN IMMEDIATE")
+        if "request_id" in event:
+            key = label(event["request_id"])
+            payload = json.dumps(event, sort_keys=True, allow_nan=False)
+            existing = db.execute("SELECT payload FROM event_keys WHERE request_id=?", (key,)).fetchone()
+            if existing:
+                if existing[0] != payload:
+                    raise ValueError("request ID already used for different data")
+                return False
+            db.execute("INSERT INTO event_keys VALUES(?,?)", (key, payload))
         if op == "customer":
             db.execute("INSERT INTO customers VALUES(?,?)", (field("id"), field("name")))
         elif op == "note":
@@ -129,8 +140,8 @@ if __name__ == "__main__":
                 for item in json.load(f):
                     apply(db, item)
         if args.cmd == "record":
-            apply(db, json.load(sys.stdin))
-            output = {"recorded": True}
+            saved = apply(db, json.load(sys.stdin))
+            output = {"recorded": saved is not False}
         elif args.cmd == "invoice":
             output = invoice(db, args.ref)
         else:

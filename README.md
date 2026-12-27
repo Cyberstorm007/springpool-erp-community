@@ -40,3 +40,8 @@ This educational edition does not connect to any company system. It has no acces
 ## Development
 
 Add receipt reference IDs with duplicate rejection and tests for retrying the same receipt. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Released under the [MIT license](LICENSE).
+
+
+## Safe retries
+
+Include a distinct request_id on every transaction you may retry. For example, submit `{"op":"receive","request_id":"delivery-41","sku":"BOX","qty":10}` twice through record. The second returns recorded=false without adding any units. Different data with the same ID is rejected. Failed transactions leave no reserved ID. Events without an ID retain the original additive behavior. The local database stores the full payload for each ID, so protect it like the register itself.
