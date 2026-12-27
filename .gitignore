@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.env
+
+*.db*
+*.sqlite*
+local/
+*.jsonl
+*.log
+*.csv
+!example.csv
+local-exclusions.txt
+history.csv

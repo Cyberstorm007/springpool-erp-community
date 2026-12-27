@@ -1,0 +1,47 @@
+{
+  "customers": [
+    {
+      "id": "C1",
+      "name": "Example Store"
+    }
+  ],
+  "notes": [
+    {
+      "customer": "C1",
+      "created": "2026-01-01T08:00:00.000000+00:00",
+      "note": "Requested a sample"
+    }
+  ],
+  "items": [
+    {
+      "sku": "BOX",
+      "qty": 7
+    }
+  ],
+  "invoices": [
+    {
+      "ref": "INV-1",
+      "customer": "C1",
+      "issued": "2026-01-01T09:00:00.000000+00:00",
+      "total": 37500,
+      "paid": 10000
+    }
+  ],
+  "lines": [
+    {
+      "ref": "INV-1",
+      "sku": "BOX",
+      "qty": 3,
+      "unit_paise": 12500
+    }
+  ],
+  "shifts": [
+    {
+      "worker": "W1",
+      "start": "2026-01-01T03:30:00.000000+00:00",
+      "end": "2026-01-01T11:30:00.000000+00:00",
+      "work": "Checked stock"
+    }
+  ],
+  "due_paise": 27500
+}

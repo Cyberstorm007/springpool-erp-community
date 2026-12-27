@@ -1,0 +1,9 @@
+[
+  {"op":"customer","id":"C1","name":"Example Store"},
+  {"op":"note","customer":"C1","time":"2026-01-01T08:00Z","note":"Requested a sample"},
+  {"op":"receive","sku":"BOX","qty":10},
+  {"op":"invoice","ref":"INV-1","customer":"C1","time":"2026-01-01T09:00Z","lines":[{"sku":"BOX","qty":3,"unit_paise":12500}]},
+  {"op":"payment","ref":"INV-1","paise":10000},
+  {"op":"in","worker":"W1","time":"2026-01-01T09:00+05:30"},
+  {"op":"out","worker":"W1","time":"2026-01-01T17:00+05:30","work":"Checked stock"}
+]
