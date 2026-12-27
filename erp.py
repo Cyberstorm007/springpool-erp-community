@@ -1,3 +1,4 @@
+# Cyberstorm007 | github.com/Cyberstorm007
 """Single-operator inventory, customer, invoice and attendance register."""
 import argparse
 import json
